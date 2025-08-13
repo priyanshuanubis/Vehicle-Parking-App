@@ -83,14 +83,6 @@ Password: AdminPriyanshu
 
 ---
 
-## 📸 Screenshots
-*(Add screenshots of your app here)*
-
----
-
-## 📜 License
-This project is licensed under the **MIT License**.  
-Feel free to use, modify, and distribute as per the license terms.
 
 ---
 
