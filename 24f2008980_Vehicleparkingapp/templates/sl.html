@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block title %}Select Lot - ParkMate{% endblock %}
+
+{% block content %}
+<div class="container py">
+  <div class="card-custom text-center mb-5">
+    <h1>Select a Parking Lot</h1>
+    <p>Choose a lot to view available spots and make a booking.</p>
+  </div>
+
+  <div class="row justify-content-center">
+    {% for lot in lots %}
+    <div class="col-md-5 mb-4 d-flex">
+      <div class="glass-card p-4 w-100">
+        <h3 class="mb-3">{{ lot.name }}</h3>
+        <p>📍 <strong>Location:</strong> {{ lot.address }}</p>
+        <p>🚗 <strong>Total Spots:</strong> {{ lot.max_spots }}</p>
+        <p>💰 <strong>Price/Hour:</strong> ₹{{ lot.price }}</p>
+        <a href="{{ url_for('rvs', lot_id=lot.id) }}" class="btn btn-warning w-100 mt-3 fw-bold">Select Lot</a>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

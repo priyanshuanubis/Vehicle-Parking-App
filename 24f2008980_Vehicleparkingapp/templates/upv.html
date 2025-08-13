@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard - ParkMate{% endblock %}
+
+{% block content %}
+<style>
+  body {
+    overflow-y: auto !important;
+  }
+
+  .dashboard-bg {
+    background: linear-gradient(to right bottom, #e5a084, #d67bbd);
+    min-height: 100vh;
+    padding-top: 60px;
+    padding-bottom: 60px;
+  }
+
+  .welcome-text {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: white;
+    text-align: center;
+    margin-bottom: 50px;
+  }
+
+  .dashboard-row {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 2rem;
+    padding: 0 2rem;
+  }
+
+  .dashboard-btn {
+    width: 300px;
+    height: 200px;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 12px;
+    border:white;
+    background: transparent;
+    transition: transform 0.3s ease;
+  }
+
+  .dashboard-btn:hover {
+    transform: scale(1.05);
+  }
+
+</style>
+
+<div class="dashboard-bg">
+  <h2 class="welcome-text">Welcome, {{ current_user.name }}!</h2>
+
+    <div class="dashboard-row">
+
+        <!-- Current Booking Info -->
+        <div class="dashboard-btn text-center p-4">
+            {% if active_booking %}
+            <h4><strong>Current Booking</strong></h4>
+            <p>
+                Spot <strong>{{ active_booking.spot.spot_number }}</strong> at <strong>{{ active_booking.lot.name }}</strong>
+            </p>
+            <form action="{{ url_for('release_spot', booking_id=active_booking.id) }}" method="POST">
+                <button type="submit" class="btn btn-danger mt-1">Release Spot</button>
+            </form>
+            {% else %}
+            <h4><strong>No Active Booking</strong></h4>
+            <p>No booked spot right now.</p>
+            <a href="{{ url_for('select_lot') }}" class="btn btn-success mt-1">Book Spot</a>
+            {% endif %}
+        </div>
+
+        <!-- Booking History Card -->
+        <div class="dashboard-btn text-center p-4">
+            <h4><strong>Booking History</strong></h4>
+            <p>Check previous bookings</p>
+            <a href="{{ url_for('mph') }}">
+            <button class="btn btn-light mt-1">View History</button>
+            </a>
+        </div>
+
+    </div>
+
+</div>
+{% endblock %}

@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Edit Parking Lot{% endblock %}
+
+{% block content %}
+<main class="container d-flex align-items-center justify-content-center min-vh-100 pt-1">
+  <div class="card bg-transparent border border-light text-white shadow-lg rounded-4 p-4" style="max-width: 500px; width: 100%;">
+    
+    <h2 class="text-center fw-bold mb-4">Edit Parking Lot</h2>
+
+    <form method="POST">
+
+      <div class="mb-3">
+        <label for="name" class="form-label">Location Name</label>
+        <input type="text" id="name" name="name" value="{{ lot.name }}" class="form-control bg-transparent text-white border-light" required>
+      </div>
+
+      <div class="mb-3">
+        <label for="address" class="form-label">Address</label>
+        <input type="text" id="address" name="address" value="{{ lot.address }}" class="form-control bg-transparent text-white border-light" required>
+      </div>
+
+      <div class="mb-3">
+        <label for="pincode" class="form-label">Pin Code</label>
+        <input type="text" id="pincode" name="pincode" value="{{ lot.pincode }}" class="form-control bg-transparent text-white border-light" required>
+      </div>
+
+      <div class="mb-3">
+        <label for="price" class="form-label">Hourly Price (₹)</label>
+        <input type="number" id="price" name="price" value="{{ lot.price }}" step="0.01" class="form-control bg-transparent text-white border-light" required>
+      </div>
+
+      <div class="mb-4">
+        <label for="max_spots" class="form-label">Maximum Number of Spots</label>
+        <input type="number" id="max_spots" name="max_spots" value="{{ lot.max_spots }}" class="form-control bg-transparent text-white border-light" required>
+      </div>
+
+      <div class="d-grid mb-3">
+        <button type="submit" class="btn btn-outline-light fw-semibold">Update Lot</button>
+      </div>
+
+      <div class="text-center">
+        <a href="{{ url_for('lmv') }}" class="text-light text-decoration-none">← Back to Manage Lots</a>
+      </div>
+
+    </form>
+
+  </div>
+</main>
+{% endblock %}

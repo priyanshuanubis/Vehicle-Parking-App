@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Spot Status{% endblock %}
+
+{% block content %}
+<main class="container pyy" style="padding-bottom: 2rem;">
+  <div class="text-white text-center mb-4">
+    <h2 class="fw-bold">Parking Spot Status</h2>
+  </div>
+
+  {% for lot in lots %}
+    <div class="card bg-transparent border border-light text-white shadow rounded-4 p-4 mb-5">
+      <h4 class="fw-semibold">{{ lot.name }}</h4>
+      <p class="mb-1">{{ lot.address }} - {{ lot.pincode }}</p>
+      <p class="mb-3">₹{{ lot.price }} per hour | Total Spots: {{ lot.max_spots }}</p>
+
+      <div class="row row-cols-6 g-3">
+        {% for spot in lot.spots %}
+          <div class="col">
+            <div class="text-center py-2 rounded fw-medium {{ 'bg-transparent' if spot.status == 'A' else 'bg-danger' }}">
+              {{ spot.spot_number[1:] }}
+              <small>({{ 'Available' if spot.status == 'A' else 'Occupied' }})</small>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  {% endfor %}
+</main>
+{% endblock %}

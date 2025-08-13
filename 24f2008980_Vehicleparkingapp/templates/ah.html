@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block content %}
+<style>
+  body, html {
+    overflow: hidden !important;
+  }
+</style>
+
+<main class="vh-100 bg-parking d-flex flex-column pyy">
+  <div class="container">
+    <h2 class="text-center fw-bold text-white mb-3">Admin Control Panel</h2>
+    <p class="text-center text-light mb-4">Manage parking lots, monitor users, and system activity.</p>
+
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+
+      <div class="col">
+        <div class="card text-center p-4 bg-transparent border border-light rounded-4">
+          <h5 class="text-white mb-3">Add New Parking Lot</h5>
+          <a href="{{ url_for('lsu') }}" class="btn btn-outline-light w-100">Create Lot</a>
+        </div>
+      </div>
+
+      <div class="col">
+        <div class="card text-center p-4 bg-transparent border border-light rounded-4">
+          <h5 class="text-white mb-3">Manage Parking Lots</h5>
+          <a href="{{ url_for('lmv') }}" class="btn btn-outline-light w-100">Edit / Delete</a>
+        </div>
+      </div>
+
+      <div class="col">
+        <div class="card text-center p-4 bg-transparent border border-light rounded-4">
+          <h5 class="text-white mb-3">View All Users</h5>
+          <a href="{{ url_for('rpa') }}" class="btn btn-outline-light w-100">View Users</a>
+        </div>
+      </div>
+
+      <div class="col">
+        <div class="card text-center p-4 bg-transparent border border-light rounded-4">
+          <h5 class="text-white mb-3">Spot Availability</h5>
+          <a href="{{ url_for('cps') }}" class="btn btn-outline-light w-100">Check Status</a>
+        </div>
+      </div>
+
+      <div class="col">
+        <div class="card text-center p-4 bg-transparent border border-light rounded-4">
+          <h5 class="text-white mb-3">System Summary</h5>
+          <a href="{{ url_for('ao') }}" class="btn btn-outline-light w-100">View Summary</a>
+        </div>
+      </div>
+
+      <div class="col">
+        <div class="card text-center p-4 bg-transparent border border-danger rounded-4">
+          <h5 class="text-white mb-3">Logout</h5>
+          <a href="{{ url_for('logout') }}" class="btn btn-danger w-100">Logout</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</main>
+{% endblock %}
